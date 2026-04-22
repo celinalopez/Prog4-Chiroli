@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Loader2, AlertTriangle, ImageOff } from "lucide-react";
 import type { PokemonDetail } from "../types/Pokemon";
+import StatBar from "./StatBar";
 
 interface PokemonCardProps {
   name: string;
@@ -27,24 +28,6 @@ const typeColors: Record<string, string> = {
   dark: "bg-gray-700",
   steel: "bg-gray-400",
   fairy: "bg-pink-300",
-};
-
-const statLabels: Record<string, string> = {
-  hp: "HP",
-  attack: "ATK",
-  defense: "DEF",
-  "special-attack": "SpA",
-  "special-defense": "SpD",
-  speed: "SPD",
-};
-
-const statColors: Record<string, string> = {
-  hp: "bg-red-500",
-  attack: "bg-orange-500",
-  defense: "bg-yellow-500",
-  "special-attack": "bg-blue-500",
-  "special-defense": "bg-green-500",
-  speed: "bg-pink-500",
 };
 
 const PokemonCard = ({ name, isSelected, onSelect }: PokemonCardProps) => {
@@ -91,8 +74,6 @@ const PokemonCard = ({ name, isSelected, onSelect }: PokemonCardProps) => {
       </div>
     );
   }
-
-  const primaryType = detail.types[0]?.type.name ?? "normal";
 
   return (
     <div
@@ -149,28 +130,9 @@ const PokemonCard = ({ name, isSelected, onSelect }: PokemonCardProps) => {
 
         {isSelected && (
           <div className="w-full mt-3 pt-3 border-t border-gray-700/60 space-y-1.5">
-            {detail.stats.map((s) => {
-              const percentage = Math.min((s.base_stat / 255) * 100, 100);
-              const label = statLabels[s.stat.name] ?? s.stat.name;
-              const color = statColors[s.stat.name] ?? "bg-gray-500";
-
-              return (
-                <div key={s.stat.name} className="flex items-center gap-2">
-                  <span className="text-[10px] font-mono text-gray-400 w-7 text-right">
-                    {label}
-                  </span>
-                  <div className="flex-1 bg-gray-700/50 rounded-full h-1.5 overflow-hidden">
-                    <div
-                      className={`${color} h-full rounded-full transition-all duration-500`}
-                      style={{ width: `${percentage}%` }}
-                    />
-                  </div>
-                  <span className="text-[10px] font-mono text-gray-300 w-6 text-right">
-                    {s.base_stat}
-                  </span>
-                </div>
-              );
-            })}
+            {detail.stats.map((s) => (
+              <StatBar key={s.stat.name} stat={s} />
+            ))}
           </div>
         )}
       </div>
